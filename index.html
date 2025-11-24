@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Now</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Merienda, serif;
+            overflow-x: hidden;
+        }
+
+        #image {
+            background-image: url('https://images.pexels.com/photos/209831/pexels-photo-209831.jpeg?cs=srgb&dl=pexels-pixabay-209831.jpg&fm=jpg');
+            height: 100vh;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+        }
+
+        /* Responsive card */
+        .weather-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(3px);
+            padding: 30px;
+            border-radius: 25px;
+            border: 3px solid #fff;
+        }
+
+        /* Circular search button */
+        .circle-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Image responsive */
+        .weather-icon {
+            width: 110px;
+            height: 110px;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 576px) {
+            .weather-card {
+                width: 100% !important;
+                padding: 20px;
+            }
+
+            .circle-btn {
+                width: 45px;
+                height: 45px;
+            }
+
+            .weather-icon {
+                width: 90px;
+                height: 90px;
+            }
+
+            h1 {
+                font-size: 2rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="image" class="d-flex justify-content-center align-items-start">
+        <div class="weather-card col-12 col-md-6 col-lg-4 mt-5">
+
+            <h1 class="text-center text-black fw-bold">Weather Now</h1>
+
+            <div class="d-flex justify-content-center mt-3">
+                <input type="text" placeholder="Enter the city"
+                    class="form-control rounded-5 border border-3 border-success" id="cityname">
+                <button class="btn btn-success circle-btn ms-2">
+                    <i class="fa-solid fa-magnifying-glass" onclick="search()"></i>
+                </button>
+            </div>
+
+            <div class="text-center mt-3" id="iconimage">
+                <img src="https://openweathermap.org/img/wn/03d@2x.png" class="weather-icon" alt="Weather Icon">
+            </div>
+
+            <h2 class="text-center mt-2 text-black" id="temperature">Temp</h2>
+
+            <div class="d-flex justify-content-center"  >
+                <div id="max"></div>
+                <h1 class="mx-3 text-black fw-bold"id="city" >City</h1>
+                <div id="min"></div>
+            </div>
+
+            <h4 class="text-black text-center" id="description">Description</h4>
+
+            <div class="mt-4 text-black text-center">
+                <div class="row">
+                    <div class="col-4">
+                        <h5>Humidity</h5>
+                        <h6 id="humidity">--</h6>
+                    </div>
+                    <div class="col-4">
+                        <h5>Pressure</h5>
+                        <h6 id="pressure">--</h6>
+                    </div>
+                    <div class="col-4">
+                        <h5>Wind</h5>
+                        <h6 id="wind">--</h6>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+<script>
+    const search = async () => {
+        console.log(cityname.value);
+        const responce = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityname.value}&APPID=14f26b7d89c74cd68cac18e88fb37df1`)
+        console.log(responce);
+        responce.json().then((data) => {
+            console.log(data);
+            //icon
+            let icon = data.weather[0].icon
+            console.log(icon);
+            //city
+            let name = data.name
+            console.log(name);
+            //description
+            let des = data.weather[0].description
+            console.log(des);
+            //temperature
+            let temp = data.main.temp
+            console.log(temp);
+            //humidity
+            let hum = data.main.humidity
+            console.log(hum);
+            //pressure
+            let press = data.main.pressure
+            console.log(press);
+            //wind
+            let windspeed = data.wind.speed
+            console.log(windspeed);
+            //maxtemp
+            let max_temp = data.main.temp_max
+            console.log(max_temp);
+            //mintemp
+            let min_temp = data.main.temp_min
+            console.log(min_temp);
+            
+            
+            
+            
+            
+            
+            
+            
+
+
+            let t = Math.floor(temp/10)
+            let p = press/1000
+            let w = Math.floor(windspeed*10)
+            let m = Math.floor(min_temp)/10
+            let n = Math.floor(max_temp)/10
+
+
+
+            iconimage.innerHTML = `<img src="https://openweathermap.org/img/wn/${icon}@2x.png" class="weather-icon" alt="Weather Icon">`
+            city.innerHTML = name
+            description.innerHTML = des
+            temperature.innerHTML = `${t}°C`
+            humidity.innerHTML = `${hum}%`
+            pressure.innerHTML = `${p}bar`
+            wind.innerHTML = `${w} k/h`
+            max.innerHTML = `<h6>max:</h6> <h6>${m}°C</h6>`
+            min.innerHTML = `<h6>min:</h6> <h6>${n}°C</h6>`
+           
+        })
+
+    }
+</script>
+
+</html>
